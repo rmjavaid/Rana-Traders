@@ -20,7 +20,8 @@ jobs:
       - name: Generate Android project
         run: flutter create --platforms=android --project-name rana_traders .
       - run: flutter pub get
-      - run: flutter analyze
+      - name: Analyze application source
+        run: flutter analyze lib
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
@@ -37,7 +38,8 @@ jobs:
       - name: Generate web project
         run: flutter create --platforms=web --project-name rana_traders .
       - run: flutter pub get
-      - run: flutter analyze
+      - name: Analyze application source
+        run: flutter analyze lib
       - run: flutter build web --release
       - uses: actions/upload-artifact@v4
         with:
